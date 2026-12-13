@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Property Investment Intelligence</title><meta name="demo-api-origin" content="https://property-fund-controller-demo.financial-data.workers.dev"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://property-fund-controller-demo.financial-data.workers.dev; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">◈</span><span>Property Investment Intelligence<small>Fund Controller</small></span></div><span class="date">Reporting date · 30 June 2026</span></header>
+<nav aria-label="Workspace">
+  <button data-view="Overview">Overview</button>
+  <button data-view="Properties">Properties</button>
+  <button data-view="Scenarios">Scenarios</button>
+  <button data-view="Valuations">Valuations</button>
+  <button data-view="Corporate">Corporate</button>
+  <button class="review-tab" data-view="Review">Quarterly Review</button>
+  <button class="controller-tab" data-view="Controller">Ask the Controller</button>
+</nav>
+<main class="layout">
+  <div id="main" aria-live="polite"></div>
+  <section id="controller" class="controller" aria-labelledby="controller-title" hidden>
+    <h1 id="controller-title">Ask the Fund Controller</h1>
+    <p class="muted">Explore returns, valuation drivers and manager fees.</p>
+    <div id="prompts" aria-label="Example questions"></div>
+    <details class="chat-examples"><summary>More example questions</summary><div id="more-prompts"></div></details>
+    <div class="panel conversation">
+      <div id="messages" role="log" aria-label="Conversation"></div>
+      <form id="chat">
+        <label for="question">Your question</label>
+        <div class="composer">
+          <textarea id="question" aria-describedby="question-suggestion-label" required maxlength="3000" rows="2" placeholder="What would you like to know about the portfolio?"></textarea>
+          <button class="primary">Send</button>
+        </div>
+        <button type="button" id="question-suggestion" class="question-suggestion" tabindex="-1" hidden>
+          <kbd>Tab</kbd><span id="question-suggestion-label"></span>
+        </button>
+        <small class="muted">Questions and relevant model extracts are sent to OpenAI.</small>
+      </form>
+    </div>
+  </section>
+</main>
+<dialog id="demo-login" aria-labelledby="demo-title">
+  <h2 id="demo-title">Open the Fund Controller demo</h2>
+  <form id="demo-login-form">
+    <label for="demo-code">Demo access code</label>
+    <input id="demo-code" type="password" required maxlength="160" autocomplete="current-password">
+    <p id="demo-login-error" class="error" role="alert"></p>
+    <button class="primary">Sign in</button>
+  </form>
+</dialog>
+<script type="module" src="./app.js"></script></body></html>
